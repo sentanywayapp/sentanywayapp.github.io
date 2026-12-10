@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sent Anyway · bizonyíték, hogy a legrosszabb forgatókönyv nem jön be</title>
+<meta name="description" content="Túlgondolod az üzeneteidet? Írd le, mitől félsz, küldd el, aztán nézd meg, mi történt valójában. Töltsd ki a 60 másodperces kvízt.">
+<meta property="og:title" content="Sent Anyway · amitől egy üzenetnél félsz, az szinte sosem történik meg">
+<meta property="og:description" content="Nevezd meg a félelmet. Küldd el mégis. Nézd meg, mi lett belőle. 60 másodperces túlgondolós kvíz.">
+<meta property="og:image" content="../og.png">
+<meta name="theme-color" content="#0E0F14">
+<link rel="alternate" hreflang="en" href="https://sentanywayapp.github.io/">
+<link rel="alternate" hreflang="hu" href="https://sentanywayapp.github.io/hu/">
+
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="icon" href="../favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="../favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E0F14;--ink2:#171923;--line:#262938;--txt:#F3F1EC;--mut:#A3A6B6;--blue:#2F6BFF;--lime:#C8F43C;--pink:#FF6FA8;--amber:#FFC35A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0 0 .4em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(14,15,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font:800 21px 'Bricolage Grotesque',sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo i{color:var(--lime);font-style:normal}
+.logo svg{width:30px;height:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.l{background:var(--lime);color:#111;box-shadow:0 8px 30px rgba(200,244,60,.25)}
+.btn.g{background:transparent;color:var(--txt);border:1.5px solid var(--line)}
+.btn.s{padding:10px 18px;font-size:14px}
+nav .btn.g.lang{display:inline-flex;padding:10px 14px}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--lime);border:1px solid rgba(200,244,60,.35);background:rgba(200,244,60,.07);padding:6px 13px;border-radius:999px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero{padding:70px 22px 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,76px);margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero h1 s{text-decoration-color:var(--pink);text-decoration-thickness:5px;color:var(--mut)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#D6D6DE;max-width:520px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+/* phone */
+.phone{width:min(360px,100%);margin:0 auto;background:#000;border-radius:44px;padding:14px;border:2px solid #2b2e3d;box-shadow:0 40px 90px rgba(47,107,255,.25),0 0 0 8px #13151d;position:relative}
+.scr{background:#0B0C10;border-radius:32px;height:600px;overflow:hidden;display:flex;flex-direction:column}
+.top{padding:16px 18px 10px;border-bottom:1px solid #1d2030;display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--amber));display:grid;place-items:center;font-weight:800;color:#111;font-size:14px}
+.top b{display:block;font-size:15px}.top small{color:var(--mut);font-size:12px}
+.chat{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;overflow:hidden}
+.b{max-width:78%;padding:9px 14px;border-radius:20px;font-size:15px;line-height:1.35;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+.b.me{align-self:flex-end;background:var(--blue);border-bottom-right-radius:6px}
+.b.them{align-self:flex-start;background:#23263A;border-bottom-left-radius:6px}
+.tag{align-self:center;font-size:11px;color:var(--mut);margin:4px 0;animation:pop .3s both}
+.fear{align-self:stretch;background:rgba(255,111,168,.1);border:1px dashed rgba(255,111,168,.6);color:#FFC2DA;border-radius:14px;padding:9px 12px;font-size:13px;animation:pop .35s both}
+.fear b{color:var(--pink)}
+.real{align-self:stretch;background:rgba(200,244,60,.1);border:1px dashed rgba(200,244,60,.6);color:#E7FBB0;border-radius:14px;padding:9px 12px;font-size:13px;animation:pop .35s both}
+.real b{color:var(--lime)}
+.stat{align-self:stretch;background:linear-gradient(135deg,#1A2B6B,#2F6BFF);border-radius:18px;padding:14px;animation:pop .4s both}
+.stat small{opacity:.8;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.stat div{font:800 34px 'Bricolage Grotesque',sans-serif}
+.stat p{margin:0;font-size:12px;opacity:.85}
+.compose{margin:10px;border:1px solid #2a2d3e;border-radius:22px;padding:10px 14px;display:flex;align-items:center;gap:8px;min-height:44px}
+.compose span{flex:1;font-size:15px;color:#E8E8EE;white-space:nowrap;overflow:hidden}
+.compose span:after{content:'';display:inline-block;width:2px;height:17px;background:var(--blue);vertical-align:-3px;margin-left:1px;animation:pulse 1s infinite}
+.compose i{width:28px;height:28px;border-radius:50%;background:#2a2d3e;display:grid;place-items:center;font-style:normal;font-size:14px;transition:background .2s}
+.compose i.on{background:var(--blue)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.typing{align-self:flex-start;background:#23263A;border-radius:20px;padding:12px 14px;display:flex;gap:4px;animation:pop .3s both}
+.typing u{width:7px;height:7px;border-radius:50%;background:#8a8ea3;animation:dot 1s infinite}
+.typing u:nth-child(2){animation-delay:.15s}.typing u:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+/* sections */
+section{padding:80px 0}
+.kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+h2{font-size:clamp(32px,4.4vw,52px)}
+.sub{color:var(--mut);font-size:18px;max-width:640px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);border-color:#3a3e55}
+.card .e{font-size:34px;margin-bottom:10px;display:block}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;counter-reset:s}
+.step{position:relative;background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px 24px 24px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:36px;height:36px;border-radius:50%;background:var(--lime);color:#111;font:800 18px 'Bricolage Grotesque';display:grid;place-items:center}
+.step h3{font-size:25px;margin-top:8px}.step p{color:var(--mut);margin:0}
+.step .ex{margin-top:14px;font-size:14px;border-radius:12px;padding:9px 12px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.vs>div{border-radius:24px;padding:26px;border:1px solid var(--line)}
+.vs .bad{background:#141520}
+.vs .good{background:linear-gradient(160deg,rgba(200,244,60,.12),rgba(47,107,255,.12));border-color:rgba(200,244,60,.35)}
+.vs h3{font-size:24px}.vs ul{margin:0;padding:0;list-style:none}
+.vs li{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.vs li:first-child{border-top:0}
+/* quiz */
+#quiz{background:radial-gradient(ellipse at 50% 0,rgba(47,107,255,.18),transparent 60%)}
+.qwrap{max-width:720px;margin:34px auto 0}
+#qcard{background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:34px;min-height:380px;position:relative;overflow:hidden}
+.bar{height:6px;background:#22253a;border-radius:9px;overflow:hidden;margin-bottom:24px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--lime));width:0;transition:width .35s}
+.qn{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{text-align:left;background:#1E2130;border:1.5px solid #2c3045;color:var(--txt);border-radius:16px;padding:15px 18px;font:600 16px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.opt:hover{border-color:var(--blue);transform:translateX(4px)}
+.opt[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.link{background:none;border:0;color:var(--mut);font:600 14px Inter;cursor:pointer;margin-top:16px;padding:4px}
+.link:hover{color:var(--txt)}
+.slide{animation:pop .35s both}
+.res{text-align:center}.res .big{font-size:64px;display:block}
+.res h3{font-size:36px;margin:8px 0}
+.meter{max-width:380px;margin:14px auto;background:#22253a;height:14px;border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--amber),var(--pink));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 22px}
+.tags span{background:#23263A;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+form{display:grid;gap:10px;max-width:440px;margin:0 auto}
+input[type=email],input[type=text],textarea{width:100%;background:#0F1118;border:1.5px solid #2c3045;border-radius:14px;padding:14px 16px;color:var(--txt);font:16px Inter}
+input:focus,textarea:focus{outline:none;border-color:var(--lime)}
+textarea{min-height:90px;resize:vertical}
+.small{font-size:13px;color:var(--mut)}
+.ok{background:rgba(200,244,60,.12);border:1px solid rgba(200,244,60,.5);border-radius:16px;padding:16px;font-weight:600}
+.sv{max-width:560px;margin:22px auto 0;text-align:left;background:#12141d;border:1px solid var(--line);border-radius:22px;padding:22px}
+.sv h4{text-align:center;font-size:22px}
+.sv .q{font-weight:700;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;border:1.5px solid #2c3045;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;transition:all .15s}
+.chips input:checked+span{background:var(--lime);color:#111;border-color:var(--lime)}
+.chips input:focus-visible+span{outline:2px solid var(--blue)}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+/* founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:34px;max-width:860px;margin:0 auto}
+.founder .q{font:600 clamp(20px,2.3vw,26px)/1.35 'Bricolage Grotesque',sans-serif;margin:0 0 12px}
+.founder .m{font-size:52px}
+.faq{max-width:760px;margin:30px auto 0}
+details{border-bottom:1px solid var(--line);padding:18px 4px}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:'+';color:var(--lime);font-size:24px;line-height:1}
+details[open] summary:after{content:'–'}
+details p{color:var(--mut);margin:10px 0 0}
+.final{text-align:center;padding:90px 22px}
+.final form{grid-template-columns:1fr auto;max-width:520px;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 40s linear infinite}
+.mq span{font:700 18px 'Bricolage Grotesque';color:var(--mut);margin:0 22px}
+.mq span i{font-style:normal;color:var(--lime);margin-left:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.grid4{grid-template-columns:1fr 1fr}.steps,.vs{grid-template-columns:1fr}.steps{gap:30px}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}#qcard{padding:22px}.founder{grid-template-columns:1fr}.final form{grid-template-columns:1fr}.scr{height:520px}nav .btn.g{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#C8F43C"/><path d="M16 33 47 18 38 48 31 36z" fill="#0E0F14"/><path d="M31 36 47 18" stroke="#C8F43C" stroke-width="3"/></svg><span>sent anyway<i>.</i></span></a>
+ <div style="display:flex;gap:10px"><a class="btn g s lang" href="../?lang=en" hreflang="en">EN</a><a class="btn g s" href="#how">Hogyan működik</a><a class="btn l s" href="#quiz">Kvíz</a></div>
+</div></nav>
+
+<header class="wrap hero">
+ <div>
+  <span class="pill"><b></b>Hamarosan · Nem egy újabb üzenet-dekóder</span>
+  <h1>Amitől egy üzenetnél félsz, az <em>szinte sosem</em> történik meg.</h1>
+  <p class="lead">A Sent Anyway megőrzi a bizonyítékokat. Leírod, mitől félsz, elküldöd, aztán megnézed, mi történt valójában. Pár hét múlva fekete-fehéren látod, hogy az agyad hazudott.</p>
+  <div class="cta"><a class="btn l" href="#quiz">Mennyire gondolod túl? → 60 mp-es kvíz</a></div>
+  <p class="note">Ingyenes kvíz. A várólistán lévők 50% kedvezményt kapnak az első hónapra induláskor.</p>
+ </div>
+ <div class="phone" aria-label="Animált példa az appról">
+  <div class="scr">
+   <div class="top"><div class="av">M</div><div><b>Mia</b><small id="stt">online</small></div></div>
+   <div class="chat" id="chat"></div>
+   <div class="compose"><span id="cmp"></span><i id="snd">➤</i></div>
+  </div>
+ </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="wrap">
+ <div class="rv"><div class="kick">Ismerős?</div><h2>Az ujjaiddal nincs baj.<br>Az agyad a gond.</h2></div>
+ <div class="grid4">
+  <div class="card rv"><span class="e">✍️</span><h3>A 9. piszkozat</h3><p>Négy szó az egész. Kilencszer írtad át. Még mindig az van benne, hogy „haha”.</p></div>
+  <div class="card rv"><span class="e">🧊</span><h3>A „jó.”</h3><p>Egy szó és egy pont. Az egész estéd tönkrement.</p></div>
+  <div class="card rv"><span class="e">🕵️</span><h3>Csoportchat-esküdtszék</h3><p>Három screenshot a barátoknak ítéletre, mielőtt egyáltalán mersz válaszolni.</p></div>
+  <div class="card rv"><span class="e">👀</span><h3>Látta, nem válaszolt</h3><p>Két óra csend, tehát nyilván utál. (Edzésen volt.)</p></div>
+ </div>
+</section>
+
+<section class="wrap" id="how">
+ <div class="rv"><div class="kick">Hogyan működik</div><h2>Nevezd meg. Küldd el. Ellenőrizd.</h2><p class="sub">Nincs AI, ami a chatjeidet olvassa. Nincs „dekódolás”, ami csak még több agyalnivalót ad. Csak egy 10 másodperces rutin, ami bizonyítékot gyűjt.</p></div>
+ <div class="steps">
+  <div class="step rv"><h3>Nevezd meg a félelmet</h3><p>Küldés előtt írd be, mitől félsz. Maximum tíz másodperc.</p><div class="ex fear" style="animation:none">😬 <b>Félelem:</b> „azt fogja hinni, hogy rátapadok”</div></div>
+  <div class="step rv"><h3>Küldd el mégis</h3><p>Vagy döntsd el tudatosan, hogy nem küldöd. Így vagy úgy, a kör lezárul. Nincs kilencedik piszkozat.</p><div class="ex" style="background:rgba(47,107,255,.15);border:1px dashed rgba(47,107,255,.6)">✅ Elküldve 21:42-kor</div></div>
+  <div class="step rv"><h3>Nézd meg a valóságot</h3><p>Másnap egy koppintás: bejött? Nézd, ahogy a „bejött félelmek” száma pici marad.</p><div class="ex real" style="animation:none">✨ <b>Valóság:</b> „küldött egy szívet”</div></div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="rv"><div class="kick">Nem csak üzenetek</div><h2>Az üzenetekkel csak kezdődik.</h2><p class="sub">Aki túlgondol, az nem csak az üzeneteit gondolja túl. Ugyanez a 10 másodperces rutin bármilyen félelemre működik: nevezd meg, csináld meg mégis, és nézd meg, mi történt valójában. Az üzenetekkel kezdünk, mert ezekkel minden egyes nap találkozol.</p></div>
+ <div class="grid4">
+  <div class="card rv"><span class="e">💼</span><h3>„Jelentkezzek?”</h3><p>Az állás, a képzés, a költözés, amiről lebeszélted magad, mielőtt megpróbáltad volna.</p></div>
+  <div class="card rv"><span class="e">🎉</span><h3>Visszajátszás mód</h3><p>Még mindig azt pörgeted, amit három napja mondtál egy buliban.</p></div>
+  <div class="card rv"><span class="e">🗣️</span><h3>A nehéz beszélgetés</h3><p>Fizetésemelést kérni, nemet mondani, szólni egy barátnak, hogy valami nem oké.</p></div>
+  <div class="card rv"><span class="e">🍝</span><h3>…Minden</h3><p>Negyven perc, mire kiválasztod a vacsorát. Ugyanaz az agy, kisebb tét.</p></div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="rv"><div class="kick">Miért nem egy üzenet-dekóder?</div><h2>A dekóderek etetik a pörgést.<br>Mi kiéheztetjük.</h2></div>
+ <div class="vs">
+  <div class="bad rv"><h3>🔍 AI dekóder appok</h3><ul><li>❌ Bemásolod az üzenetét, kapsz 3 „rejtett jelentést”</li><li>❌ Több elemzés = több agyalnivaló</li><li>❌ Olvassák a privát chatjeidet</li><li>❌ Legközelebb sincs semmi bizonyítékod</li></ul></div>
+  <div class="good rv"><h3>⚡ Sent Anyway</h3><ul><li>✅ Egy félelem, tíz másodperc, kész</li><li>✅ Lezárja a kört, nem nyújtja tovább</li><li>✅ A chatjeid a chat appodban maradnak</li><li>✅ Egyre bővülő napló: félelem vs. valóság</li></ul></div>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="wrap" style="text-align:center">
+  <div class="rv"><div class="kick">60 másodperces kvíz</div><h2>Milyen üzenet-túlgondoló vagy?</h2><p class="sub" style="margin:0 auto">8 koppintás. Brutálisan őszinte eredmény. Kicsit túl ismerős.</p></div>
+  <div class="qwrap"><div id="qcard" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="founder rv">
+  <div class="m">🌀</div>
+  <div>
+   <p class="q">„Z generációs vagyok, és nagyjából mindent túlgondolok, az üzeneteket is. A legtöbb erre szánt app csak még több elemeznivalót ad. Ezért építem azt, ami segít abbahagyni és megnyomni a küldést.”</p>
+   <div class="small">Az alapító · gyógyulófélben lévő túlgondoló</div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="rv" style="text-align:center"><div class="kick">GYIK</div><h2>Jogos kérdések</h2></div>
+ <div class="faq">
+  <details class="rv"><summary>Ez terápia?</summary><p>Nem. A Sent Anyway egy kis hétköznapi eszköz a szokásos üzenet-túlgondolásra. Ha a szorongás komolyan megnehezíti az életedet, kérlek, beszélj orvossal vagy mentális egészségügyi szakemberrel.</p></details>
+  <details class="rv"><summary>Olvasni fogja az üzeneteimet?</summary><p>Nem. A terv az, hogy csak a félelmedet és a végeredményt írod le. A valódi beszélgetéseid az üzenetküldő appodban maradnak.</p></details>
+  <details class="rv"><summary>Mikor indul, és mennyibe fog kerülni?</summary><p>Most építjük. A kvíz megkérdezi, mennyit érne neked, és ez a válasz tényleg befolyásolja az árat. A várólistán mindenki 50% kedvezményt kap az első hónapra.</p></details>
+  <details class="rv"><summary>Csak randis üzenetekre jó?</summary><p>Nem. Crush, barátok, csoportchat, a főnököd, anyukád. Bárhol, ahol túl sokáig tartod az ujjad a küldés gomb felett. Később pedig ugyanez a rutin a nagyobb döntésekhez is.</p></details>
+ </div>
+</section>
+
+<section class="wrap final">
+ <h2 class="rv">Ne fogalmazgass. Küldd el.</h2>
+ <p class="sub rv" style="margin:0 auto">Iratkozz fel a várólistára: 50% kedvezmény az első hónapra induláskor. Nincs spam.</p>
+ <form id="wl" novalidate><input type="email" id="wlEmail" placeholder="te@email.hu" autocomplete="email" aria-label="E-mail"><button class="btn l" type="submit">Feliratkozom</button><p class="small" id="wlMsg" role="status" style="grid-column:1/-1"></p></form>
+</section>
+<footer><div class="wrap"><span>© 2026 Sent Anyway</span><span>Bizonyíték, hogy az agyad hazudott.</span></div></footer>
+
+<script>
+{
+/* Google Apps Script web app URL (…/exec). Empty = preview, nothing is saved. */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbw3B5Iu82nCaqvgLjf0ImMQbTiH4zKMPMJb2U7n2gVT6TB2gVVo0_vLE8bMkt1n8CM7/exec";
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const mq=["9-szer átírtam","\"jó.\"","látta, nem válaszolt","ír… már nem ír","\"beszélnünk kell\"","írjak még egyet?","\"haha\" vagy \"xd\"?","2 órája látta"];
+document.getElementById('mq').innerHTML=[...mq,...mq].map(p=>`<span>${esc(p)}<i>✦</i></span>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* phone animation */
+const chat=document.getElementById('chat'),cmp=document.getElementById('cmp'),snd=document.getElementById('snd'),stt=document.getElementById('stt');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);while(chat.children.length>7)chat.firstChild.remove();return d}
+async function type(t){for(const ch of t){cmp.textContent+=ch;await sleep(55)}}
+async function del(){while(cmp.textContent.length){cmp.textContent=cmp.textContent.slice(0,-1);await sleep(22)}}
+async function loop(){
+ if(reduce){add('b them','jössz ma este?');add('fear','😬 <b>Félelem:</b> „furának fog tartani”');add('b me','bocsi, nem tudok menni 🙏');add('real','✨ <b>Valóság:</b> „semmi gond!! majd legközelebb 💛”');add('stat','<small>Példa · 3 hét után</small><div>14-ből 2</div><p>legrosszabb félelem jött be valójában</p>');return}
+ for(;;){
+  chat.innerHTML='';cmp.textContent='';stt.textContent='online';
+  await sleep(500);add('b them','jössz ma este?');await sleep(1200);
+  await type('jaj nagyon szívesen mennék, de igazából');await sleep(500);await del();await sleep(300);
+  await type('szia, bocsi, szerintem nem tudok');await sleep(500);await del();await sleep(300);
+  add('fear','😬 <b>Félelem:</b> „azt hiszi majd, hogy nem lehet rám számítani, és többet nem hív”');await sleep(1300);
+  await type('ma este nem tudok menni, legközelebb? 🙏');snd.classList.add('on');await sleep(600);
+  cmp.textContent='';snd.classList.remove('on');add('b me','ma este nem tudok menni, legközelebb? 🙏');await sleep(400);add('tag','Mégis elküldve · 21:42');
+  await sleep(900);stt.textContent='ír…';const ty=add('typing','<u></u><u></u><u></u>');await sleep(1500);ty.remove();stt.textContent='online';
+  add('b them','semmi gond!! majd legközelebb 💛');await sleep(1100);
+  add('real','✨ <b>Valóság:</b> teljesen oké volt. A félelem nem jött be.');await sleep(1300);
+  add('stat','<small>Példa · 3 hét után</small><div>14-ből 2</div><p>legrosszabb félelem jött be valójában</p>');await sleep(4200);
+ }
+}
+loop();
+
+/* quiz: 0..3 points per scored question */
+const Q=[
+ ["Hányszor írsz át egy fontos üzenetet, mielőtt elküldöd?",[["Egyszer. Aztán küldöm.",0],["2–3-szor",1],["4–7-szer",2],["Már nem is számolom",3]]],
+ ["Azt válaszolja: „jó.” Az agyad:",[["Oké, megyünk tovább",0],["Kicsit összeráncolom a homlokom",1],["Visszajátszom az egész beszélgetést",2],["Már fogalmazom a bocsánatkérést",3]]],
+ ["Kinek írni gondolod túl a legjobban?",[["Crush / randi","dating"],["Barátok és csoportchat","friends"],["Főnök / munka","work"],["Család","family"]]],
+ ["3 órája látta, és nem válaszolt. Te…",[["Elfelejted",0],["Egyszer-kétszer ránézel",1],["Nézed, mikor volt utoljára aktív",2],["Screenshotot küldesz a csoportchatbe",3]]],
+ ["Előfordult már, hogy valami fontosat nem küldtél el, mert túlgondoltad?",[["Soha",0],["Egyszer-kétszer",1],["Gyakran",2],["Szó szerint most is",3]]],
+ ["Amikor végre megnyomod a küldést, te…",[["Leteszed a telefont",0],["Bámulod egy kicsit a képernyőt",1],["Tízszer is újraolvasod",2],["Bárcsak visszavonhatnád",3]]],
+ ["Az üzeneteken kívül mit gondolsz túl a legjobban?",[["Nagy döntések (munka, suli, költözés)","decisions"],["Amit társaságban mondtam","social"],["Hogy mit gondolnak rólam mások","opinions"],["Őszintén… mindent","everything"]]],
+ ["Képzelj el egy appot, ami a „mi van, ha…” gondolatokból bizonyítékot csinál arról, mi történik valójában, így gyorsabban küldesz, és utána kevesebbet stresszelsz. Mennyit érne ez neked havonta?",[["Kevesebb mint 25 dollár","<25"],["25–30 dollár","25-30"],["35–50 dollár","35-50"],["55–80 dollár","55-80"],["85–100 dollár","85-100"],["100 dollár felett","100+"]]]
+];
+const LV=[[0,"😎","Laza Küldő","Megírod, elküldöd, nyugodtan alszol. Taníts minket is."],[4,"✍️","Piszkozat-gyűjtő","A jegyzetapplikációd az el nem küldött üzenetek temetője."],[8,"🕵️","„Látta” Detektív","Valaki hangulatát az írásjeleiből is kiolvasod. Fárasztó, ugye?"],[12,"🌀","Okleveles Pörgésművész","Minden üzenet egy záróvizsga, a csoportchat pedig a vizsgabizottság."]];
+const GRP={dating:"Crush üzenetek",friends:"Csoportchatek",work:"Munkahelyi üzenetek",family:"Családi üzenetek"};
+const card=document.getElementById('qcard');let i=0,ans=[];const sid=Math.random().toString(36).slice(2,10);
+function start(){card.innerHTML=`<div class="slide" style="text-align:center"><div style="font-size:60px">📱</div><h3 style="font-size:30px">8 gyors koppintás. 60 másodperc.</h3><p class="small">Az eredményhez nem kell regisztrálni.</p><button class="btn l" id="go" style="margin-top:10px">Kezdjük</button></div>`;document.getElementById('go').onclick=()=>{i=0;ans=[];q()}}
+function q(){
+ const [t,o]=Q[i];
+ card.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="slide" style="text-align:left"><div class="qn">${i+1} / ${Q.length}</div><h3 style="font-size:${t.length>70?"clamp(20px,2.6vw,25px)":"clamp(24px,3.4vw,32px)"}">${esc(t)}</h3><div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}" aria-pressed="${ans[i]===k}">${esc(x[0])}</button>`).join('')}</div>${i?'<button class="link" id="back">← Vissza</button>':''}</div>`;
+ requestAnimationFrame(()=>{card.querySelector('.bar i').style.width=((i+1)/Q.length*100)+'%'});
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;b.setAttribute('aria-pressed','true');setTimeout(()=>{i++;i<Q.length?q():result()},220)});
+ const bk=document.getElementById('back');if(bk)bk.onclick=()=>{i--;q()};
+}
+function confetti(){if(reduce)return;const c=document.createElement('div');c.className='conf';const col=['#C8F43C','#2F6BFF','#FF6FA8','#FFC35A'];
+ c.innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${col[Math.random()*4|0]};animation-delay:${Math.random()*.5}s;animation-duration:${1.4+Math.random()}s"></i>`).join('');card.appendChild(c);setTimeout(()=>c.remove(),3000)}
+function result(){
+ let sc=0;[0,1,3,4,5].forEach(n=>sc+=Q[n][1][ans[n]][1]);
+ const lv=[...LV].reverse().find(l=>sc>=l[0]),[,em,name,desc]=lv;
+ const grp=Q[2][1][ans[2]][1],other=Q[6][1][ans[6]][1],wtp=Q[7][1][ans[7]][1],pct=Math.round(sc/15*100);
+ const base={sid,type:name,budget:sc+'/15',group:grp,city:other,wtp,answers:ans.join(',')};
+ card.innerHTML=`<div class="res slide"><span class="big">${em}</span><div class="small">A típusod</div><h3>${name}</h3><p style="margin:0 auto 6px;font-weight:600;max-width:440px">${desc}</p>
+ <div class="meter" aria-label="Túlgondolás-mérő ${pct}%"><i></i></div><div class="small">Túlgondolás-mérő: <b style="color:var(--txt)">${pct}%</b></div>
+ <div class="tags"><span>${esc(GRP[grp])}</span><span>Pontszám: ${sc}/15</span></div>
+ <form id="qf" novalidate>
+  <p style="margin:0 auto 2px;font-weight:700">A Sent Anyway még nem elérhető. Most építjük.</p><p class="small" style="margin:0 auto 6px">Iratkozz fel a várólistára, és <b style="color:var(--lime)">50% kedvezményt kapsz az első hónapra</b>, amikor az app elindul. Nincs spam, bármikor leiratkozhatsz.</p>
+  <input type="email" id="qEmail" placeholder="te@email.hu" autocomplete="email" required aria-label="E-mail">
+  <button class="btn l" type="submit" style="justify-content:center">Kérem az 50% kedvezményt</button>
+  <p class="small" id="qMsg" role="status"></p>
+ </form><div id="svBox"></div><button class="link" id="skipE">Nem adnád meg az e-mailed? Segíts 4 opcionális kérdéssel →</button><br><button class="link" id="again">↺ Újra</button></div>`;
+ setTimeout(()=>{const m=card.querySelector('.meter i');if(m)m.style.width=pct+'%'},80);
+ confetti();
+ post({source:'sa_hu_quiz_done',...base});
+ document.getElementById('again').onclick=()=>{i=0;ans=[];q()};
+ document.getElementById('skipE').onclick=e=>{e.target.remove();survey('')};
+ const f=document.getElementById('qf');
+ f.onsubmit=e=>{e.preventDefault();send({source:'sa_hu_quiz_email',...base,email:document.getElementById('qEmail').value.trim()},document.getElementById('qMsg'),f)};
+}
+const SV=[
+ ['tried','Mit próbáltál már az üzenet-túlgondolás ellen?',['Még semmit','Megkérdeztem a barátaimat','ChatGPT / más AI','Egy üzenet-dekóder appot','Naplóírást','Terápiát vagy coachingot']],
+ ['pains','Mi zavart benne?',['Még jobban túlgondoltam','Túl drága volt','Robotszerű volt','Adatvédelmi aggályok','Nem lett belőle szokás','A barátaim beleuntak']],
+ ['features','Melyiket használnád tényleg?',['Félelem vs. valóság napló','„Bizonyíték” statisztikák a félelmeimről','60 mp-es „küldd el vagy engedd el” időzítő','Piszkozat-széf az el nem küldött üzeneteknek','Késő esti „aludj rá egyet” zár','Egy barát, aki rád szól: „küldd el”']],
+ ['freq','Milyen gyakran gondolsz túl egy üzenetet?',['Minden nap','Hetente többször','Nagyjából hetente','Ritkán']]
+];
+function survey(email){
+ const box=document.getElementById('svBox');if(!box)return;
+ box.innerHTML=`<form class="sv" id="svf" novalidate><h4>Segíts megépíteni 🙌</h4><p class="small" style="text-align:center;margin:0 auto">Minden opcionális. Hagyj ki bármit, vagy csak küldd el.</p>
+ ${SV.map(([k,t,o])=>`<div class="q">${esc(t)}</div><div class="chips">${o.map(x=>`<label><input type="${k==='freq'?'radio':'checkbox'}" name="${k}" value="${esc(x)}"><span>${esc(x)}</span></label>`).join('')}</div>`).join('')}
+ <div class="q">Bármi más? <span class="small">(opcionális)</span></div><textarea id="svNote" maxlength="1000" placeholder="pl. az utolsó üzenet, amit túlgondoltál"></textarea>
+ <button class="btn l" type="submit" style="width:100%;justify-content:center;margin-top:14px">Elküldöm a válaszaimat</button><p class="small" id="svMsg" role="status" style="text-align:center"></p></form>`;
+ const f=document.getElementById('svf');
+ f.onsubmit=async e=>{e.preventDefault();const g=n=>[...f.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value).join(' | ');
+  const d={source:'sa_hu_survey',sid,email,tried:g('tried'),pains:g('pains'),features:g('features'),freq:g('freq'),notes:document.getElementById('svNote').value.trim()};
+  const m=document.getElementById('svMsg');
+  if(!ENDPOINT){m.textContent='Preview: form not connected yet, answers not saved.';return}
+  m.textContent='Küldés…';
+  if(await post(d)){f.outerHTML='<div class="ok" style="margin-top:16px">Köszönjük! Ez tényleg befolyásolja, mit építünk. 💚</div>'}else m.textContent='Valami hiba történt. Próbáld újra.'};
+}
+function post(data){if(!ENDPOINT)return Promise.resolve(false);data.ts=new Date().toString();data.page=location.href;
+ return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.ok).catch(()=>false)}
+async function send(data,msg,form){
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)){msg.textContent='Adj meg egy érvényes e-mail címet.';return}
+ if(!ENDPOINT){msg.textContent='Preview: form not connected yet, email not saved.';return}
+ msg.textContent='Küldés…';
+ try{if(!await post(data))throw 0;
+  form.outerHTML=`<div class="ok">Bent vagy! 🎉 Az 50%-os induló kedvezményed le van foglalva. Írunk erre a címre, amikor a Sent Anyway elindul: ${esc(data.email)}</div>`;
+  if(data.source==='sa_hu_quiz_email'){confetti();const k=document.getElementById('skipE');if(k)k.remove();survey(data.email)}
+ }catch(_){msg.textContent='Valami hiba történt. Próbáld újra.'}
+}
+document.getElementById('wl').onsubmit=e=>{e.preventDefault();send({source:'sa_hu_footer',email:document.getElementById('wlEmail').value.trim()},document.getElementById('wlMsg'),e.target)};
+start();
+}
+</script>
+</body>
+</html>
