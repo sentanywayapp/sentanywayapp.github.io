@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sent Anyway · proof your worst-case text never happens</title>
+<meta name="description" content="Overthink every text? Write down the fear, hit send, see what really happened. Sent Anyway keeps the receipts. Take the 60-second quiz.">
+<meta property="og:title" content="Sent Anyway · your worst-case text almost never happens">
+<meta property="og:description" content="Name the fear. Send it anyway. Check what really happened. Take the 60-second overthinking quiz.">
+<meta property="og:image" content="og.png">
+<meta name="theme-color" content="#0E0F14">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="icon" href="favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E0F14;--ink2:#171923;--line:#262938;--txt:#F3F1EC;--mut:#A3A6B6;--blue:#2F6BFF;--lime:#C8F43C;--pink:#FF6FA8;--amber:#FFC35A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0 0 .4em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(14,15,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font:800 21px 'Bricolage Grotesque',sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo i{color:var(--lime);font-style:normal}
+.logo svg{width:30px;height:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.l{background:var(--lime);color:#111;box-shadow:0 8px 30px rgba(200,244,60,.25)}
+.btn.g{background:transparent;color:var(--txt);border:1.5px solid var(--line)}
+.btn.s{padding:10px 18px;font-size:14px}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--lime);border:1px solid rgba(200,244,60,.35);background:rgba(200,244,60,.07);padding:6px 13px;border-radius:999px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero{padding:70px 22px 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,76px);margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero h1 s{text-decoration-color:var(--pink);text-decoration-thickness:5px;color:var(--mut)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#D6D6DE;max-width:520px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+/* phone */
+.phone{width:min(360px,100%);margin:0 auto;background:#000;border-radius:44px;padding:14px;border:2px solid #2b2e3d;box-shadow:0 40px 90px rgba(47,107,255,.25),0 0 0 8px #13151d;position:relative}
+.scr{background:#0B0C10;border-radius:32px;height:600px;overflow:hidden;display:flex;flex-direction:column}
+.top{padding:16px 18px 10px;border-bottom:1px solid #1d2030;display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--amber));display:grid;place-items:center;font-weight:800;color:#111;font-size:14px}
+.top b{display:block;font-size:15px}.top small{color:var(--mut);font-size:12px}
+.chat{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;overflow:hidden}
+.b{max-width:78%;padding:9px 14px;border-radius:20px;font-size:15px;line-height:1.35;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+.b.me{align-self:flex-end;background:var(--blue);border-bottom-right-radius:6px}
+.b.them{align-self:flex-start;background:#23263A;border-bottom-left-radius:6px}
+.tag{align-self:center;font-size:11px;color:var(--mut);margin:4px 0;animation:pop .3s both}
+.fear{align-self:stretch;background:rgba(255,111,168,.1);border:1px dashed rgba(255,111,168,.6);color:#FFC2DA;border-radius:14px;padding:9px 12px;font-size:13px;animation:pop .35s both}
+.fear b{color:var(--pink)}
+.real{align-self:stretch;background:rgba(200,244,60,.1);border:1px dashed rgba(200,244,60,.6);color:#E7FBB0;border-radius:14px;padding:9px 12px;font-size:13px;animation:pop .35s both}
+.real b{color:var(--lime)}
+.stat{align-self:stretch;background:linear-gradient(135deg,#1A2B6B,#2F6BFF);border-radius:18px;padding:14px;animation:pop .4s both}
+.stat small{opacity:.8;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.stat div{font:800 34px 'Bricolage Grotesque',sans-serif}
+.stat p{margin:0;font-size:12px;opacity:.85}
+.compose{margin:10px;border:1px solid #2a2d3e;border-radius:22px;padding:10px 14px;display:flex;align-items:center;gap:8px;min-height:44px}
+.compose span{flex:1;font-size:15px;color:#E8E8EE;white-space:nowrap;overflow:hidden}
+.compose span:after{content:'';display:inline-block;width:2px;height:17px;background:var(--blue);vertical-align:-3px;margin-left:1px;animation:pulse 1s infinite}
+.compose i{width:28px;height:28px;border-radius:50%;background:#2a2d3e;display:grid;place-items:center;font-style:normal;font-size:14px;transition:background .2s}
+.compose i.on{background:var(--blue)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.typing{align-self:flex-start;background:#23263A;border-radius:20px;padding:12px 14px;display:flex;gap:4px;animation:pop .3s both}
+.typing u{width:7px;height:7px;border-radius:50%;background:#8a8ea3;animation:dot 1s infinite}
+.typing u:nth-child(2){animation-delay:.15s}.typing u:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+/* sections */
+section{padding:80px 0}
+.kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+h2{font-size:clamp(32px,4.4vw,52px)}
+.sub{color:var(--mut);font-size:18px;max-width:640px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);border-color:#3a3e55}
+.card .e{font-size:34px;margin-bottom:10px;display:block}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;counter-reset:s}
+.step{position:relative;background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px 24px 24px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:36px;height:36px;border-radius:50%;background:var(--lime);color:#111;font:800 18px 'Bricolage Grotesque';display:grid;place-items:center}
+.step h3{font-size:25px;margin-top:8px}.step p{color:var(--mut);margin:0}
+.step .ex{margin-top:14px;font-size:14px;border-radius:12px;padding:9px 12px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.vs>div{border-radius:24px;padding:26px;border:1px solid var(--line)}
+.vs .bad{background:#141520}
+.vs .good{background:linear-gradient(160deg,rgba(200,244,60,.12),rgba(47,107,255,.12));border-color:rgba(200,244,60,.35)}
+.vs h3{font-size:24px}.vs ul{margin:0;padding:0;list-style:none}
+.vs li{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.vs li:first-child{border-top:0}
+/* quiz */
+#quiz{background:radial-gradient(ellipse at 50% 0,rgba(47,107,255,.18),transparent 60%)}
+.qwrap{max-width:720px;margin:34px auto 0}
+#qcard{background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:34px;min-height:380px;position:relative;overflow:hidden}
+.bar{height:6px;background:#22253a;border-radius:9px;overflow:hidden;margin-bottom:24px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--lime));width:0;transition:width .35s}
+.qn{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{text-align:left;background:#1E2130;border:1.5px solid #2c3045;color:var(--txt);border-radius:16px;padding:15px 18px;font:600 16px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.opt:hover{border-color:var(--blue);transform:translateX(4px)}
+.opt[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.link{background:none;border:0;color:var(--mut);font:600 14px Inter;cursor:pointer;margin-top:16px;padding:4px}
+.link:hover{color:var(--txt)}
+.slide{animation:pop .35s both}
+.res{text-align:center}.res .big{font-size:64px;display:block}
+.res h3{font-size:36px;margin:8px 0}
+.meter{max-width:380px;margin:14px auto;background:#22253a;height:14px;border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--amber),var(--pink));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 22px}
+.tags span{background:#23263A;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+form{display:grid;gap:10px;max-width:440px;margin:0 auto}
+input[type=email],input[type=text],textarea{width:100%;background:#0F1118;border:1.5px solid #2c3045;border-radius:14px;padding:14px 16px;color:var(--txt);font:16px Inter}
+input:focus,textarea:focus{outline:none;border-color:var(--lime)}
+textarea{min-height:90px;resize:vertical}
+.small{font-size:13px;color:var(--mut)}
+.ok{background:rgba(200,244,60,.12);border:1px solid rgba(200,244,60,.5);border-radius:16px;padding:16px;font-weight:600}
+.sv{max-width:560px;margin:22px auto 0;text-align:left;background:#12141d;border:1px solid var(--line);border-radius:22px;padding:22px}
+.sv h4{text-align:center;font-size:22px}
+.sv .q{font-weight:700;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;border:1.5px solid #2c3045;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;transition:all .15s}
+.chips input:checked+span{background:var(--lime);color:#111;border-color:var(--lime)}
+.chips input:focus-visible+span{outline:2px solid var(--blue)}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+/* founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:34px;max-width:860px;margin:0 auto}
+.founder .q{font:600 clamp(20px,2.3vw,26px)/1.35 'Bricolage Grotesque',sans-serif;margin:0 0 12px}
+.founder .m{font-size:52px}
+.faq{max-width:760px;margin:30px auto 0}
+details{border-bottom:1px solid var(--line);padding:18px 4px}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:'+';color:var(--lime);font-size:24px;line-height:1}
+details[open] summary:after{content:'–'}
+details p{color:var(--mut);margin:10px 0 0}
+.final{text-align:center;padding:90px 22px}
+.final form{grid-template-columns:1fr auto;max-width:520px;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 40s linear infinite}
+.mq span{font:700 18px 'Bricolage Grotesque';color:var(--mut);margin:0 22px}
+.mq span i{font-style:normal;color:var(--lime);margin-left:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.grid4{grid-template-columns:1fr 1fr}.steps,.vs{grid-template-columns:1fr}.steps{gap:30px}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}#qcard{padding:22px}.founder{grid-template-columns:1fr}.final form{grid-template-columns:1fr}.scr{height:520px}nav .btn.g{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#C8F43C"/><path d="M16 33 47 18 38 48 31 36z" fill="#0E0F14"/><path d="M31 36 47 18" stroke="#C8F43C" stroke-width="3"/></svg><span>sent anyway<i>.</i></span></a>
+ <div style="display:flex;gap:10px"><a class="btn g s" href="#how">How it works</a><a class="btn l s" href="#quiz">Take the quiz</a></div>
+</div></nav>
+
+<header class="wrap hero">
+ <div>
+  <span class="pill"><b></b>Coming soon · Not another text decoder</span>
+  <h1>Your worst-case text <em>almost never</em> happens.</h1>
+  <p class="lead">Sent Anyway keeps the receipts. Write down what you're scared of, hit send, then check what really happened. A few weeks in, you'll have proof your brain was lying.</p>
+  <div class="cta"><a class="btn l" href="#quiz">How bad is your overthinking? → 60-sec quiz</a></div>
+  <p class="note">Free quiz. Waitlist gets 50% off the first month at launch.</p>
+ </div>
+ <div class="phone" aria-label="Animated example of the app">
+  <div class="scr">
+   <div class="top"><div class="av">M</div><div><b>Mia</b><small id="stt">online</small></div></div>
+   <div class="chat" id="chat"></div>
+   <div class="compose"><span id="cmp"></span><i id="snd">➤</i></div>
+  </div>
+ </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="wrap">
+ <div class="rv"><div class="kick">Sound familiar?</div><h2>Your thumbs are fine.<br>Your brain is the problem.</h2></div>
+ <div class="grid4">
+  <div class="card rv"><span class="e">✍️</span><h3>The 9th draft</h3><p>It's four words long. You've rewritten it nine times. It still says "haha".</p></div>
+  <div class="card rv"><span class="e">🧊</span><h3>The "k."</h3><p>One letter and a full stop. Your entire evening is now ruined.</p></div>
+  <div class="card rv"><span class="e">🕵️</span><h3>Group chat jury</h3><p>Three screenshots sent to friends for a verdict before you dare reply.</p></div>
+  <div class="card rv"><span class="e">👀</span><h3>Left on read</h3><p>Two hours of silence, so obviously they hate you. (They were at the gym.)</p></div>
+ </div>
+</section>
+
+<section class="wrap" id="how">
+ <div class="rv"><div class="kick">How it works</div><h2>Name it. Send it. Check it.</h2><p class="sub">No AI reading your chats. No "decoding" that gives you even more to spiral about. Just a 10-second ritual that builds evidence.</p></div>
+ <div class="steps">
+  <div class="step rv"><h3>Name the fear</h3><p>Before you send, type what you're scared will happen. Ten seconds, max.</p><div class="ex fear" style="animation:none">😬 <b>Fear:</b> "she'll think I'm clingy"</div></div>
+  <div class="step rv"><h3>Send it anyway</h3><p>Or decide not to, on purpose. Either way, the loop is closed. No ninth draft.</p><div class="ex" style="background:rgba(47,107,255,.15);border:1px dashed rgba(47,107,255,.6)">✅ Sent at 21:42</div></div>
+  <div class="step rv"><h3>Check reality</h3><p>Next day, one tap: did it happen? Watch your "fears that came true" number stay tiny.</p><div class="ex real" style="animation:none">✨ <b>Reality:</b> "she sent a heart"</div></div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="rv"><div class="kick">Not just texts</div><h2>Texts are just where it starts.</h2><p class="sub">Overthinkers don't only overthink messages. The same 10-second ritual works for any fear: name it, do it anyway, check what really happened. We start with texts because that's the one you face every single day.</p></div>
+ <div class="grid4">
+  <div class="card rv"><span class="e">💼</span><h3>"Should I apply?"</h3><p>The job, the course, the move you talked yourself out of before trying.</p></div>
+  <div class="card rv"><span class="e">🎉</span><h3>Replay mode</h3><p>Still replaying something you said at a party three days ago.</p></div>
+  <div class="card rv"><span class="e">🗣️</span><h3>The hard talk</h3><p>Asking for a raise, saying no, telling a friend something's off.</p></div>
+  <div class="card rv"><span class="e">🍝</span><h3>…Everything</h3><p>Forty minutes to pick a dinner. Same brain, smaller stakes.</p></div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="rv"><div class="kick">Why not a text decoder?</div><h2>Decoders feed the spiral.<br>We starve it.</h2></div>
+ <div class="vs">
+  <div class="bad rv"><h3>🔍 AI decoder apps</h3><ul><li>❌ Paste their text, get 3 "hidden meanings"</li><li>❌ More analysis = more to overthink</li><li>❌ They read your private chats</li><li>❌ You still have zero proof next time</li></ul></div>
+  <div class="good rv"><h3>⚡ Sent Anyway</h3><ul><li>✅ One fear, ten seconds, then done</li><li>✅ Ends the loop instead of extending it</li><li>✅ Your chats stay in your chat app</li><li>✅ A growing log of fear vs. reality</li></ul></div>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="wrap" style="text-align:center">
+  <div class="rv"><div class="kick">60-second quiz</div><h2>What kind of text overthinker are you?</h2><p class="sub" style="margin:0 auto">8 taps. Brutally honest result. Slightly too relatable.</p></div>
+  <div class="qwrap"><div id="qcard" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="founder rv">
+  <div class="m">🌀</div>
+  <div>
+   <p class="q">"I'm Gen Z and I overthink pretty much everything, texts included. Most apps for it just give you more to analyse. So I'm building the one that helps you stop and hit send."</p>
+   <div class="small">The founder · recovering overthinker</div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="rv" style="text-align:center"><div class="kick">FAQ</div><h2>Fair questions</h2></div>
+ <div class="faq">
+  <details class="rv"><summary>Is this therapy?</summary><p>No. Sent Anyway is a small everyday tool for normal texting overthinking. If anxiety is seriously affecting your life, please talk to a doctor or a mental health professional.</p></details>
+  <details class="rv"><summary>Will it read my messages?</summary><p>No. The plan is that you only write down your fear and the outcome. Your actual chats stay in your messaging app.</p></details>
+  <details class="rv"><summary>When does it launch, and what will it cost?</summary><p>We're building it now. The quiz asks what it would be worth to you, and that answer genuinely shapes the price. Everyone on the waitlist gets 50% off the first month.</p></details>
+  <details class="rv"><summary>Is it only for dating texts?</summary><p>No. Crushes, friends, group chats, your boss, your mum. Anywhere you hover over the send button for too long. And later, the same ritual for bigger decisions too.</p></details>
+ </div>
+</section>
+
+<section class="wrap final">
+ <h2 class="rv">Stop drafting. Start sending.</h2>
+ <p class="sub rv" style="margin:0 auto">Join the waitlist. 50% off your first month at launch. No spam.</p>
+ <form id="wl" novalidate><input type="email" id="wlEmail" placeholder="you@email.com" autocomplete="email" aria-label="Email"><button class="btn l" type="submit">Join</button><p class="small" id="wlMsg" role="status" style="grid-column:1/-1"></p></form>
+</section>
+<footer><div class="wrap"><span>© 2026 Sent Anyway</span><span>Proof your brain was lying.</span></div></footer>
+
+<script>
+{
+/* Google Apps Script web app URL (…/exec). Empty = preview, nothing is saved. */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbw3B5Iu82nCaqvgLjf0ImMQbTiH4zKMPMJb2U7n2gVT6TB2gVVo0_vLE8bMkt1n8CM7/exec";
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const mq=["rewrote it 9 times","\"k.\"","left on read","typing… stopped typing","\"we need to talk\"","double text?","\"lol\" or \"haha\"?","seen 2h ago"];
+document.getElementById('mq').innerHTML=[...mq,...mq].map(p=>`<span>${esc(p)}<i>✦</i></span>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* phone animation */
+const chat=document.getElementById('chat'),cmp=document.getElementById('cmp'),snd=document.getElementById('snd'),stt=document.getElementById('stt');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);while(chat.children.length>7)chat.firstChild.remove();return d}
+async function type(t){for(const ch of t){cmp.textContent+=ch;await sleep(55)}}
+async function del(){while(cmp.textContent.length){cmp.textContent=cmp.textContent.slice(0,-1);await sleep(22)}}
+async function loop(){
+ if(reduce){add('b them','are you coming tonight?');add('fear','😬 <b>Fear:</b> "they\'ll think I\'m weird"');add('b me','sorry, can\'t make it 🙏');add('real','✨ <b>Reality:</b> "no worries!! next time 💛"');add('stat','<small>Example · after 3 weeks</small><div>2 of 14</div><p>worst-case fears that actually happened</p>');return}
+ for(;;){
+  chat.innerHTML='';cmp.textContent='';stt.textContent='online';
+  await sleep(500);add('b them','are you coming tonight?');await sleep(1200);
+  await type('omg yes I would love to but I actually');await sleep(500);await del();await sleep(300);
+  await type('hey so sorry, I think I can\'t');await sleep(500);await del();await sleep(300);
+  add('fear','😬 <b>Fear:</b> "they\'ll think I\'m flaky and stop inviting me"');await sleep(1300);
+  await type('can\'t make it tonight, next time? 🙏');snd.classList.add('on');await sleep(600);
+  cmp.textContent='';snd.classList.remove('on');add('b me','can\'t make it tonight, next time? 🙏');await sleep(400);add('tag','Sent anyway · 21:42');
+  await sleep(900);stt.textContent='typing…';const ty=add('typing','<u></u><u></u><u></u>');await sleep(1500);ty.remove();stt.textContent='online';
+  add('b them','no worries!! next time 💛');await sleep(1100);
+  add('real','✨ <b>Reality:</b> totally fine. Fear didn\'t happen.');await sleep(1300);
+  add('stat','<small>Example · after 3 weeks</small><div>2 of 14</div><p>worst-case fears that actually happened</p>');await sleep(4200);
+ }
+}
+loop();
+
+/* quiz: 0..3 points per scored question */
+const Q=[
+ ["How many times do you rewrite an important text before sending?",[["Once. Then send.",0],["2–3 times",1],["4–7 times",2],["I've lost count",3]]],
+ ["They reply \"k.\" Your brain:",[["Cool, moving on",0],["Slight frown",1],["Replaying the whole convo",2],["Drafting an apology",3]]],
+ ["Who do you overthink texting the most?",[["Crush / dating","dating"],["Friends & group chats","friends"],["Boss / work","work"],["Family","family"]]],
+ ["Left on read for 3 hours. You…",[["Forget about it",0],["Check once or twice",1],["Check when they were last online",2],["Screenshot it to the group chat",3]]],
+ ["Ever not sent something important because you overthought it?",[["Never",0],["Once or twice",1],["Often",2],["Literally right now",3]]],
+ ["When you finally hit send, you…",[["Put the phone down",0],["Stare at the screen a bit",1],["Reread it 10+ times",2],["Wish you could unsend it",3]]],
+ ["Besides texts, what do you overthink the most?",[["Big decisions (job, school, moving)","decisions"],["Stuff I said at social events","social"],["What people think of me","opinions"],["Honestly… everything","everything"]]],
+ ["Imagine an app that turns \"what if they…\" into proof of what really happens, so you send faster and stress less after. What would that be worth to you each month?",[["Less than $25","<25"],["$25–30","25-30"],["$35–50","35-50"],["$55–80","55-80"],["$85–100","85-100"],["$100+","100+"]]]
+];
+const LV=[[0,"😎","Chill Sender","You type it, you send it, you sleep fine. Teach the rest of us."],[4,"✍️","Draft Hoarder","Your notes app is a graveyard of texts you never sent."],[8,"🕵️","Read-Receipt Detective","You can tell someone's mood from their punctuation. Exhausting, right?"],[12,"🌀","Certified Spiral Artist","Every text is a final exam and the group chat is your jury."]];
+const GRP={dating:"Crush texts",friends:"Group chats",work:"Work messages",family:"Family texts"};
+const card=document.getElementById('qcard');let i=0,ans=[];const sid=Math.random().toString(36).slice(2,10);
+function start(){card.innerHTML=`<div class="slide" style="text-align:center"><div style="font-size:60px">📱</div><h3 style="font-size:30px">8 quick taps. 60 seconds.</h3><p class="small">No sign-up needed to see your result.</p><button class="btn l" id="go" style="margin-top:10px">Start the quiz</button></div>`;document.getElementById('go').onclick=()=>{i=0;ans=[];q()}}
+function q(){
+ const [t,o]=Q[i];
+ card.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="slide" style="text-align:left"><div class="qn">${i+1} / ${Q.length}</div><h3 style="font-size:${t.length>70?"clamp(20px,2.6vw,25px)":"clamp(24px,3.4vw,32px)"}">${esc(t)}</h3><div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}" aria-pressed="${ans[i]===k}">${esc(x[0])}</button>`).join('')}</div>${i?'<button class="link" id="back">← Back</button>':''}</div>`;
+ requestAnimationFrame(()=>{card.querySelector('.bar i').style.width=((i+1)/Q.length*100)+'%'});
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;b.setAttribute('aria-pressed','true');setTimeout(()=>{i++;i<Q.length?q():result()},220)});
+ const bk=document.getElementById('back');if(bk)bk.onclick=()=>{i--;q()};
+}
+function confetti(){if(reduce)return;const c=document.createElement('div');c.className='conf';const col=['#C8F43C','#2F6BFF','#FF6FA8','#FFC35A'];
+ c.innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${col[Math.random()*4|0]};animation-delay:${Math.random()*.5}s;animation-duration:${1.4+Math.random()}s"></i>`).join('');card.appendChild(c);setTimeout(()=>c.remove(),3000)}
+function result(){
+ let sc=0;[0,1,3,4,5].forEach(n=>sc+=Q[n][1][ans[n]][1]);
+ const lv=[...LV].reverse().find(l=>sc>=l[0]),[,em,name,desc]=lv;
+ const grp=Q[2][1][ans[2]][1],other=Q[6][1][ans[6]][1],wtp=Q[7][1][ans[7]][1],pct=Math.round(sc/15*100);
+ const base={sid,type:name,budget:sc+'/15',group:grp,city:other,wtp,answers:ans.join(',')};
+ card.innerHTML=`<div class="res slide"><span class="big">${em}</span><div class="small">Your type</div><h3>${name}</h3><p style="margin:0 auto 6px;font-weight:600;max-width:440px">${desc}</p>
+ <div class="meter" aria-label="Overthink meter ${pct}%"><i></i></div><div class="small">Overthink meter: <b style="color:var(--txt)">${pct}%</b></div>
+ <div class="tags"><span>${esc(GRP[grp])}</span><span>Score ${sc}/15</span></div>
+ <form id="qf" novalidate>
+  <p style="margin:0 auto 2px;font-weight:700">Sent Anyway isn't live yet. We're building it now.</p><p class="small" style="margin:0 auto 6px">Join the waitlist and get <b style="color:var(--lime)">50% off your first month</b> when the app launches. No spam, unsubscribe any time.</p>
+  <input type="email" id="qEmail" placeholder="you@email.com" autocomplete="email" required aria-label="Email">
+  <button class="btn l" type="submit" style="justify-content:center">Get 50% off at launch</button>
+  <p class="small" id="qMsg" role="status"></p>
+ </form><div id="svBox"></div><button class="link" id="skipE">Rather not give an email? Help us with 4 optional questions →</button><br><button class="link" id="again">↺ Retake</button></div>`;
+ setTimeout(()=>{const m=card.querySelector('.meter i');if(m)m.style.width=pct+'%'},80);
+ confetti();
+ post({source:'sa_quiz_done',...base});
+ document.getElementById('again').onclick=()=>{i=0;ans=[];q()};
+ document.getElementById('skipE').onclick=e=>{e.target.remove();survey('')};
+ const f=document.getElementById('qf');
+ f.onsubmit=e=>{e.preventDefault();send({source:'sa_quiz_email',...base,email:document.getElementById('qEmail').value.trim()},document.getElementById('qMsg'),f)};
+}
+const SV=[
+ ['tried','What have you tried for text overthinking?',['Nothing yet','Asking friends','ChatGPT / another AI','A text-decoder app','Journaling','Therapy or coaching']],
+ ['pains','What annoyed you about it?',['Made me overthink more','Too expensive','Felt robotic','Privacy worries','Didn\'t stick','Friends got tired of it']],
+ ['features','Which would you actually use?',['Fear vs. reality log','"Proof" stats about my fears','60-sec "send or drop" timer','Draft vault for unsent texts','Late-night "sleep on it" lock','A friend who can say "send it"']],
+ ['freq','How often do you overthink a text?',['Every day','A few times a week','About weekly','Rarely']]
+];
+function survey(email){
+ const box=document.getElementById('svBox');if(!box)return;
+ box.innerHTML=`<form class="sv" id="svf" novalidate><h4>Help us build it 🙌</h4><p class="small" style="text-align:center;margin:0 auto">All optional. Skip anything, or just hit send.</p>
+ ${SV.map(([k,t,o])=>`<div class="q">${esc(t)}</div><div class="chips">${o.map(x=>`<label><input type="${k==='freq'?'radio':'checkbox'}" name="${k}" value="${esc(x)}"><span>${esc(x)}</span></label>`).join('')}</div>`).join('')}
+ <div class="q">Anything else? <span class="small">(optional)</span></div><textarea id="svNote" maxlength="1000" placeholder="e.g. the last text you overthought"></textarea>
+ <button class="btn l" type="submit" style="width:100%;justify-content:center;margin-top:14px">Send my answers</button><p class="small" id="svMsg" role="status" style="text-align:center"></p></form>`;
+ const f=document.getElementById('svf');
+ f.onsubmit=async e=>{e.preventDefault();const g=n=>[...f.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value).join(' | ');
+  const d={source:'sa_survey',sid,email,tried:g('tried'),pains:g('pains'),features:g('features'),freq:g('freq'),notes:document.getElementById('svNote').value.trim()};
+  const m=document.getElementById('svMsg');
+  if(!ENDPOINT){m.textContent='Preview: form not connected yet, answers not saved.';return}
+  m.textContent='Sending…';
+  if(await post(d)){f.outerHTML='<div class="ok" style="margin-top:16px">Thank you! This genuinely shapes what we build. 💚</div>'}else m.textContent='Something went wrong. Try again.'};
+}
+function post(data){if(!ENDPOINT)return Promise.resolve(false);data.ts=new Date().toString();data.page=location.href;
+ return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.ok).catch(()=>false)}
+async function send(data,msg,form){
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)){msg.textContent='Please enter a valid email.';return}
+ if(!ENDPOINT){msg.textContent='Preview: form not connected yet, email not saved.';return}
+ msg.textContent='Sending…';
+ try{if(!await post(data))throw 0;
+  form.outerHTML=`<div class="ok">You're in! 🎉 Your 50% launch discount is reserved. We'll email ${esc(data.email)} when Sent Anyway opens.</div>`;
+  if(data.source==='sa_quiz_email'){confetti();const k=document.getElementById('skipE');if(k)k.remove();survey(data.email)}
+ }catch(_){msg.textContent='Something went wrong. Try again.'}
+}
+document.getElementById('wl').onsubmit=e=>{e.preventDefault();send({source:'sa_footer',email:document.getElementById('wlEmail').value.trim()},document.getElementById('wlMsg'),e.target)};
+start();
+}
+</script>
+</body>
+</html>
