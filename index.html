@@ -9,6 +9,9 @@
 <meta property="og:description" content="Name the fear. Send it anyway. Check what really happened. Take the 60-second overthinking quiz.">
 <meta property="og:image" content="og.png">
 <meta name="theme-color" content="#0E0F14">
+<link rel="alternate" hreflang="en" href="https://sentanywayapp.github.io/">
+<link rel="alternate" hreflang="hu" href="https://sentanywayapp.github.io/hu/">
+<script id="langredir">try{if(!/[?&]lang=en/.test(location.search)&&(navigator.languages||[navigator.language]).some(l=>/^hu/i.test(l||"")))location.replace("hu/"+location.hash)}catch(e){}</script>
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="icon" href="favicon-16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="favicon-180.png">
@@ -31,6 +34,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .btn.l{background:var(--lime);color:#111;box-shadow:0 8px 30px rgba(200,244,60,.25)}
 .btn.g{background:transparent;color:var(--txt);border:1.5px solid var(--line)}
 .btn.s{padding:10px 18px;font-size:14px}
+nav .btn.g.lang{display:inline-flex;padding:10px 14px}
 .pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--lime);border:1px solid rgba(200,244,60,.35);background:rgba(200,244,60,.07);padding:6px 13px;border-radius:999px}
 .pill b{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.25}}
@@ -159,7 +163,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <body>
 <nav><div class="wrap">
  <a class="logo" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#C8F43C"/><path d="M16 33 47 18 38 48 31 36z" fill="#0E0F14"/><path d="M31 36 47 18" stroke="#C8F43C" stroke-width="3"/></svg><span>sent anyway<i>.</i></span></a>
- <div style="display:flex;gap:10px"><a class="btn g s" href="#how">How it works</a><a class="btn l s" href="#quiz">Take the quiz</a></div>
+ <div style="display:flex;gap:10px"><a class="btn g s lang" href="hu/" hreflang="hu">HU</a><a class="btn g s" href="#how">How it works</a><a class="btn l s" href="#quiz">Take the quiz</a></div>
 </div></nav>
 
 <header class="wrap hero">
